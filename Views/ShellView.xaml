@@ -1,0 +1,85 @@
+<UserControl x:Class="FleetManager.Views.ShellView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             xmlns:viewmodels="clr-namespace:FleetManager.ViewModels"
+             xmlns:views="clr-namespace:FleetManager.Views"
+             TextElement.Foreground="{DynamicResource MaterialDesignBody}"
+             Background="{DynamicResource MaterialDesignPaper}"
+             FontFamily="{DynamicResource MaterialDesignFont}">
+    
+    <!-- Local DataTemplates for Sub Views -->
+    <UserControl.Resources>
+        <DataTemplate DataType="{x:Type viewmodels:DashboardViewModel}">
+            <views:DashboardView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type viewmodels:VehiclesViewModel}">
+            <views:VehiclesView />
+        </DataTemplate>
+        <!-- History template later -->
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="260"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        
+        <!-- Sidebar Navigation -->
+        <Border Grid.Column="0">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#FF232526" Offset="0.0"/>
+                    <GradientStop Color="#FF414345" Offset="1.0"/>
+                </LinearGradientBrush>
+            </Border.Background>
+            <StackPanel Margin="0,40,0,0">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,40">
+                    <materialDesign:PackIcon Kind="TruckFast" Width="45" Height="45" Foreground="{DynamicResource PrimaryHueMidBrush}" VerticalAlignment="Center"/>
+                    <TextBlock Text="Fleet Manager" FontSize="22" FontWeight="Bold" Foreground="White" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="0,0,0,30">
+                    <Border Width="60" Height="60" CornerRadius="30" Background="#FF4F4F6D" Margin="0,0,0,10">
+                        <materialDesign:PackIcon Kind="Account" Width="40" Height="40" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <TextBlock Text="{Binding CurrentUser.Utilisateur, StringFormat='Bienvenue, {0}'}" 
+                               Foreground="White" HorizontalAlignment="Center" Margin="0,0,0,5" FontWeight="SemiBold" FontSize="15"/>
+                    <Border Background="#FF00897B" CornerRadius="12" Padding="12,4" HorizontalAlignment="Center">
+                        <TextBlock Text="{Binding CurrentUser.Role, StringFormat='Rôle: {0}'}" 
+                                   Foreground="White" FontWeight="Bold" FontSize="12" />
+                    </Border>
+                </StackPanel>
+
+                <Button Style="{StaticResource MaterialDesignFlatButton}" Foreground="#FFCFD8DC" 
+                        Command="{Binding NavigateDashboardCommand}" Height="55" HorizontalContentAlignment="Left" Padding="35,0,0,0" Margin="10,0,10,10">
+                    <StackPanel Orientation="Horizontal">
+                        <materialDesign:PackIcon Kind="ViewDashboard" Width="26" Height="26" Margin="0,0,20,0"/>
+                        <TextBlock Text="Tableau de bord" FontSize="16" VerticalAlignment="Center" FontWeight="Medium"/>
+                    </StackPanel>
+                </Button>
+                <Button Style="{StaticResource MaterialDesignFlatButton}" Foreground="#FFCFD8DC" 
+                        Command="{Binding NavigateVehiclesCommand}" Height="55" HorizontalContentAlignment="Left" Padding="35,0,0,0" Margin="10,0,10,10">
+                    <StackPanel Orientation="Horizontal">
+                        <materialDesign:PackIcon Kind="Car" Width="26" Height="26" Margin="0,0,20,0"/>
+                        <TextBlock Text="Véhicules" FontSize="16" VerticalAlignment="Center" FontWeight="Medium"/>
+                    </StackPanel>
+                </Button>
+                
+                <Button Style="{StaticResource MaterialDesignFlatButton}" Foreground="#FFCFD8DC" 
+                        Command="{Binding NavigateHistoryCommand}" Height="55" HorizontalContentAlignment="Left" Padding="35,0,0,0" Margin="10,0,10,10">
+                    <StackPanel Orientation="Horizontal">
+                        <materialDesign:PackIcon Kind="History" Width="26" Height="26" Margin="0,0,20,0"/>
+                        <TextBlock Text="Suivi &amp; Historique" FontSize="16" VerticalAlignment="Center" FontWeight="Medium"/>
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+        </Border>
+        
+        <!-- Main Content Area -->
+        <Border Grid.Column="1" Background="{DynamicResource MaterialDesignPaper}">
+            <ContentControl Content="{Binding CurrentContextViewModel}"/>
+        </Border>
+    </Grid>
+
+</UserControl>

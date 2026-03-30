@@ -1,0 +1,43 @@
+<UserControl x:Class="FleetManager.Views.HistoryView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             TextElement.Foreground="{DynamicResource MaterialDesignBody}"
+             Background="{DynamicResource MaterialDesignPaper}"
+             FontFamily="{DynamicResource MaterialDesignFont}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Suivi et Historique" FontSize="28" FontWeight="Bold" Margin="0,0,0,20"/>
+
+        <!-- Add History Form -->
+        <materialDesign:Card Grid.Row="1" Margin="0,0,0,20" Padding="15">
+            <StackPanel Orientation="Horizontal">
+                <ComboBox ItemsSource="{Binding Vehicles}" SelectedItem="{Binding SelectedVehicle}" 
+                          DisplayMemberPath="Immatriculation" materialDesign:HintAssist.Hint="Sélectionner Véhicule" Width="180" Margin="0,0,15,0" Style="{StaticResource MaterialDesignFloatingHintComboBox}"/>
+                          
+                <TextBox Text="{Binding Distance}" materialDesign:HintAssist.Hint="Distance Parcourue (km)" Width="170" Margin="0,0,15,0" Style="{StaticResource MaterialDesignFloatingHintTextBox}"/>
+                <TextBox Text="{Binding Carburant}" materialDesign:HintAssist.Hint="Carburant Consommé (L)" Width="170" Margin="0,0,15,0" Style="{StaticResource MaterialDesignFloatingHintTextBox}"/>
+                <DatePicker SelectedDate="{Binding DateSaisie}" materialDesign:HintAssist.Hint="Date de Saisie" Width="150" Margin="0,0,15,0" Style="{StaticResource MaterialDesignFloatingHintDatePicker}"/>
+                
+                <Button Content="Enregistrer" Command="{Binding AddHistoryEntryCommand}" Margin="10,0,0,0" VerticalAlignment="Bottom" Style="{StaticResource MaterialDesignFlatDarkBgButton}"/>
+            </StackPanel>
+        </materialDesign:Card>
+
+        <!-- DataGrid for History -->
+        <DataGrid Grid.Row="2" ItemsSource="{Binding HistoryEntries}" 
+                  AutoGenerateColumns="False" CanUserAddRows="False" SelectionMode="Single"
+                  materialDesign:DataGridAssist.CellPadding="13 8 8 8" 
+                  materialDesign:DataGridAssist.ColumnHeaderPadding="8">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Date" Binding="{Binding DateSaisie, StringFormat={}{0:dd/MM/yyyy HH:mm}}" IsReadOnly="True"/>
+                <DataGridTextColumn Header="Distance (km)" Binding="{Binding Distance}" IsReadOnly="True"/>
+                <DataGridTextColumn Header="Carburant (L)" Binding="{Binding Carburant}" IsReadOnly="True"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</UserControl>
